@@ -5,6 +5,8 @@ public class Main {
         runTask1();
         System.out.println();
         runTask2();
+        System.out.println();
+        runTask3();
     }
 
     // Task 1: PassengerList (Singly Linked List) test scenario
@@ -80,5 +82,39 @@ public class Main {
         // 3. Print the remaining queue
         System.out.println("\n--- Remaining Boarding Queue (Total: " + queue.size() + ") ---");
         queue.printQueue();
+    }
+
+    // Task 3: BoardingStack (LIFO Stack) test scenario
+    private static void runTask3() {
+        System.out.println("==========================================");
+        System.out.println("TASK 3: BOARDING RECORD STACK (LIFO TEST)");
+        System.out.println("==========================================");
+
+        BoardingStack stack = new BoardingStack();
+
+        // 1. Add (push) 5 boarding records
+        System.out.println("\n--- Pushing 5 boarding records ---");
+        stack.push(new BoardingRecord(101, "TK1923", 1766570500L));
+        stack.push(new BoardingRecord(102, "TK1923", 1766570520L));
+        stack.push(new BoardingRecord(103, "TK2045", 1766570540L));
+        stack.push(new BoardingRecord(104, "TK1923", 1766570560L));
+        stack.push(new BoardingRecord(105, "TK2045", 1766570580L));
+        System.out.println("Stack size: " + stack.size());
+        stack.printStack();
+
+        // Check peek() before popping
+        System.out.println("\n--- Peeking at the top record ---");
+        System.out.println("Top record: " + stack.peek());
+
+        // 2. Process (pop) 2 records in LIFO order
+        System.out.println("\n--- Popping 2 boarding records ---");
+        for (int i = 1; i <= 2; i++) {
+            BoardingRecord popped = stack.pop();
+            System.out.println("Popped #" + i + ": " + popped);
+        }
+
+        // 3. Print the remaining stack
+        System.out.println("\n--- Remaining Boarding Stack (Total: " + stack.size() + ") ---");
+        stack.printStack();
     }
 }
