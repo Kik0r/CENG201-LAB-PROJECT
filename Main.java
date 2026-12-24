@@ -3,6 +3,8 @@ public class Main {
 
     public static void main(String[] args) {
         runTask1();
+        System.out.println();
+        runTask2();
     }
 
     // Task 1: PassengerList (Singly Linked List) test scenario
@@ -45,5 +47,38 @@ public class Main {
         // 4. Print the final passenger list
         System.out.println("\n--- Final Passenger List (Total: " + list.getSize() + ") ---");
         list.printList();
+    }
+
+    // Task 2: BoardingQueue (FIFO Queue) test scenario
+    private static void runTask2() {
+        System.out.println("==========================================");
+        System.out.println("TASK 2: BOARDING QUEUE (FIFO QUEUE TEST)");
+        System.out.println("==========================================");
+
+        BoardingQueue queue = new BoardingQueue();
+
+        // 1. Add 8 boarding requests
+        System.out.println("\n--- Adding 8 boarding requests ---");
+        queue.enqueue(new BoardingRequest(101, "TK1923", 1766570100L));
+        queue.enqueue(new BoardingRequest(102, "TK1923", 1766570115L));
+        queue.enqueue(new BoardingRequest(103, "TK2045", 1766570130L));
+        queue.enqueue(new BoardingRequest(104, "TK1923", 1766570145L));
+        queue.enqueue(new BoardingRequest(105, "TK2045", 1766570160L));
+        queue.enqueue(new BoardingRequest(106, "TK1923", 1766570175L));
+        queue.enqueue(new BoardingRequest(107, "TK3010", 1766570190L));
+        queue.enqueue(new BoardingRequest(108, "TK2045", 1766570205L));
+        System.out.println("Queue size: " + queue.size());
+        queue.printQueue();
+
+        // 2. Process (dequeue) 3 passengers in FIFO order
+        System.out.println("\n--- Processing (dequeue) 3 boarding requests ---");
+        for (int i = 1; i <= 3; i++) {
+            BoardingRequest processed = queue.dequeue();
+            System.out.println("Processed #" + i + ": " + processed);
+        }
+
+        // 3. Print the remaining queue
+        System.out.println("\n--- Remaining Boarding Queue (Total: " + queue.size() + ") ---");
+        queue.printQueue();
     }
 }
