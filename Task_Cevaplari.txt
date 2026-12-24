@@ -81,3 +81,42 @@ Processed #3: BoardingRequest[PassengerID=103, Flight=TK2045, Time=1766570130]
 3. BoardingRequest[PassengerID=106, Flight=TK1923, Time=1766570175]
 4. BoardingRequest[PassengerID=107, Flight=TK3010, Time=1766570190]
 5. BoardingRequest[PassengerID=108, Flight=TK2045, Time=1766570205]
+
+
+
+Task 3: Boarding Record Stack (LIFO Stack)
+
+1. Son biniş kayıtlarını tutmak için LIFO mantığı neden faydalıdır?
+
+Havalimanında biniş işlemleri yapılırken ya da son anda bir kayıt iptal edildiğinde görevlilerin en çok ihtiyaç duyduğu bilgi her zaman en son yapılan işlemdir. Mesela bir yolcunun biniş kartı yanlış okutulduğunda veya son geçen yolcuyla ilgili acil bir kontrol gerektiğinde sistemde en güncel kayda hemen ulaşmak gerekir. BoardingStack sınıfında tüm işlemleri top işaretçisi üzerinden yönettim; bu sayede push, pop ve peek metotlarının tamamı O(1) sürede çalışıyor. Yeni bir kayıt eklendiğinde en üste yerleşiyor, peek ile kaydı silmeden anında son işleme bakabiliyoruz, hatalı bir işlem olduysa da pop ile en son kaydı kolayca geri alabiliyoruz. Yani geri alma (undo) ve son yapılan işlemleri hızlıca kontrol etme konusunda LIFO yapısı çok işimize yarıyor.
+
+2. Stack yerine Queue kullanılsaydı ne olurdu?
+
+Eğer son biniş kayıtları için Queue kullansaydım FIFO yani ilk giren ilk çıkar kuralı devreye girerdi. Bu durumda en son yapılan biniş ya da iptal kaydı kuyruğun en arkasına giderdi ve ona ulaşabilmek için ondan önce kaydedilmiş bütün eski kayıtları tek tek çıkarmam gerekirdi. Mesela az önce yanlışlıkla işlenen bir yolcunun kaydını geri almak istesem, uçuşun en başındaki ilk yolcunun kaydından başlayıp aradaki bütün kayıtları sırayla çıkarmak zorunda kalırdım. Bu hem ciddi zaman kaybı yaratır hem de zaten doğru olan eski kayıtların düzenini bozardı. Bu yüzden en son yapılan kayda anında ulaşmak ve gerektiğinde geri almak için Queue değil Stack kullanmak gerekiyor.
+
+
+Task 3 Konsol Çıktısı:
+
+==========================================
+TASK 3: BOARDING RECORD STACK (LIFO TEST)
+==========================================
+
+--- Pushing 5 boarding records ---
+Stack size: 5
+1. BoardingRecord[PassengerID=105, Flight=TK2045, Time=1766570580] (TOP)
+2. BoardingRecord[PassengerID=104, Flight=TK1923, Time=1766570560]
+3. BoardingRecord[PassengerID=103, Flight=TK2045, Time=1766570540]
+4. BoardingRecord[PassengerID=102, Flight=TK1923, Time=1766570520]
+5. BoardingRecord[PassengerID=101, Flight=TK1923, Time=1766570500]
+
+--- Peeking at the top record ---
+Top record: BoardingRecord[PassengerID=105, Flight=TK2045, Time=1766570580]
+
+--- Popping 2 boarding records ---
+Popped #1: BoardingRecord[PassengerID=105, Flight=TK2045, Time=1766570580]
+Popped #2: BoardingRecord[PassengerID=104, Flight=TK1923, Time=1766570560]
+
+--- Remaining Boarding Stack (Total: 3) ---
+1. BoardingRecord[PassengerID=103, Flight=TK2045, Time=1766570540] (TOP)
+2. BoardingRecord[PassengerID=102, Flight=TK1923, Time=1766570520]
+3. BoardingRecord[PassengerID=101, Flight=TK1923, Time=1766570500]
