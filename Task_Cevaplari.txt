@@ -39,3 +39,45 @@ Found: Passenger[ID=104, Name=Zeynep Arslan, Flight=TK1923, Class=Economy, Group
 2. Passenger[ID=102, Name=Elif Kaya, Flight=TK1923, Class=First, Group=1]
 3. Passenger[ID=104, Name=Zeynep Arslan, Flight=TK1923, Class=Economy, Group=4]
 4. Passenger[ID=105, Name=Can Ozturk, Flight=TK2045, Class=Business, Group=2]
+
+
+
+Task 2: Boarding Queue (FIFO Queue)
+
+1. Biniş işlemleri için FIFO mantığı neden uygundur?
+
+Havalimanında uçağa biniş sırasında en temel kural kapıya ilk gelen yolcunun ilk önce içeri alınmasıdır. FIFO yani ilk giren ilk çıkar mantığı tam olarak gerçek hayattaki bu sırayı karşılıyor. BoardingQueue sınıfında yeni gelen istekleri enqueue ile kuyruğun sonuna (rear) ekledim, işleme alınacak zaman geldiğinde ise dequeue ile en öndeki (front) isteği çıkardım. Böylece sıraya erken giren yolcular hak ettikleri gibi daha önce uçağa alınıyor ve kimsenin sırası kaynamıyor. Hem front hem rear tuttuğum için ekleme ve çıkarma işlemleri O(1) sürede bitiyor, yani sırada çok yolcu birikse bile sistem yavaşlamıyor. Her isteğin requestTime zaman damgası da tutulduğu için geliş sırası bozulmadan düzenli bir akış sağlanıyor.
+
+2. Queue yerine Stack kullanılsaydı ne gibi sorunlar çıkardı?
+
+Stack yapısı LIFO yani son giren ilk çıkar mantığıyla çalıştığı için biniş sırasına hiç uymazdı. Eğer Queue yerine Stack kullansaydım, kapıya en son gelen yolcu herkesten önce içeri alınırken en başta gelip dakikalarca bekleyen ilk yolcu en sona kalırdı. Arkadan sürekli yeni yolcular gelmeye devam ederse en altta kalan ilk yolcuların uzun süre hiç işlem görememe ihtimali bile ortaya çıkardı, buna starvation yani bekleme açlığı sorunu deniyor. Gerçek bir havalimanında böyle bir düzen hem yolcular arasında ciddi tepkiye hem de kapıda karışıklığa sebep olurdu. Hatta en erken gelen yolcunun zamanında uçağa binemeyip uçuşu kaçırma riski doğardı. Bu yüzden biniş sırası gibi adil olması gereken işlerde Stack yerine Queue kullanmak gerekiyor.
+
+
+Task 2 Konsol Çıktısı:
+
+==========================================
+TASK 2: BOARDING QUEUE (FIFO QUEUE TEST)
+==========================================
+
+--- Adding 8 boarding requests ---
+Queue size: 8
+1. BoardingRequest[PassengerID=101, Flight=TK1923, Time=1766570100]
+2. BoardingRequest[PassengerID=102, Flight=TK1923, Time=1766570115]
+3. BoardingRequest[PassengerID=103, Flight=TK2045, Time=1766570130]
+4. BoardingRequest[PassengerID=104, Flight=TK1923, Time=1766570145]
+5. BoardingRequest[PassengerID=105, Flight=TK2045, Time=1766570160]
+6. BoardingRequest[PassengerID=106, Flight=TK1923, Time=1766570175]
+7. BoardingRequest[PassengerID=107, Flight=TK3010, Time=1766570190]
+8. BoardingRequest[PassengerID=108, Flight=TK2045, Time=1766570205]
+
+--- Processing (dequeue) 3 boarding requests ---
+Processed #1: BoardingRequest[PassengerID=101, Flight=TK1923, Time=1766570100]
+Processed #2: BoardingRequest[PassengerID=102, Flight=TK1923, Time=1766570115]
+Processed #3: BoardingRequest[PassengerID=103, Flight=TK2045, Time=1766570130]
+
+--- Remaining Boarding Queue (Total: 5) ---
+1. BoardingRequest[PassengerID=104, Flight=TK1923, Time=1766570145]
+2. BoardingRequest[PassengerID=105, Flight=TK2045, Time=1766570160]
+3. BoardingRequest[PassengerID=106, Flight=TK1923, Time=1766570175]
+4. BoardingRequest[PassengerID=107, Flight=TK3010, Time=1766570190]
+5. BoardingRequest[PassengerID=108, Flight=TK2045, Time=1766570205]
