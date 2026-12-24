@@ -120,3 +120,79 @@ Popped #2: BoardingRecord[PassengerID=104, Flight=TK1923, Time=1766570560]
 1. BoardingRecord[PassengerID=103, Flight=TK2045, Time=1766570540] (TOP)
 2. BoardingRecord[PassengerID=102, Flight=TK1923, Time=1766570520]
 3. BoardingRecord[PassengerID=101, Flight=TK1923, Time=1766570500]
+
+
+
+Task 4: Integrated Airport Management System (Merge Sort Analizi)
+
+1. Neden Merge Sort algoritmasını seçtim?
+
+AirportSystem sınıfında yolcuları bilet sınıfına (First, Business, Economy) göre sıralamak için Merge Sort algoritmasını tercih ettim. Projede önerilen Bubble Sort ve Insertion Sort gibi algoritmalar 10 kişilik küçük bir test listesinde hızlı çalışsa da gerçek bir havalimanında tek bir uçakta yüzlerce, gün içinde ise binlerce yolcu bulunuyor. Bubble Sort veya Insertion Sort büyük listelerde yavaşlarken Merge Sort liste ne kadar büyürse büyüsün performansını koruyor.
+
+Merge Sort seçmemdeki ikinci önemli sebep kararlı yani stable bir sıralama algoritması olması. Merge aşamasında karşılaştırma yaparken küçük eşit koşulu kullandığım için aynı bilet sınıfında ve aynı biniş grubunda olan yolcuların sisteme ilk kayıt olma sıraları bozulmuyor. Mesela First sınıfındaki 203, 205 ve 210 numaralı yolcular sıralamadan sonra da yine kendi aralarında aynı sırada kalıyor. Bu durum havalimanı gibi sıralamanın adil olması gereken bir sistemde oldukça önemli. Ayrıca karşılaştırmada önce bilet sınıfını (First, Business, Economy) kontrol edip eşitlik durumunda biniş grubuna (boardingGroup) bakarak gerçek hayattaki öncelikli biniş düzenini kurmuş oldum.
+
+2. Merge Sort algoritmasının zaman karmaşıklığı
+
+Merge Sort böl ve yönet yani divide and conquer mantığıyla çalışır. mergeSort metodu gelen yolcu dizisini her adımda ortadan ikiye böler ve tek elemanlı alt diziler kalana kadar bu bölme işlemi devam eder. Bir diziyi sürekli ikiye bölmek log n seviyede tamamlanır.
+
+Daha sonra merge metodu bölünen bu alt dizileri sıralı şekilde tekrar birleştirir. Her bölünme seviyesindeki bütün elemanlar birleştirme sırasında tek tek karşılaştırıldığı için her seviyenin maliyeti O(n) olur. Toplamda log n seviye olduğundan ve her seviyede O(n) işlem yapıldığından algoritmanın zaman karmaşıklığı O(n log n) olarak hesaplanır.
+
+Merge Sort algoritmasının en güzel yanlarından biri dizinin başta nasıl durduğundan etkilenmemesidir. Yolcular tamamen karışık gelse de, ters sıralı gelse de ya da zaten sıralı olsa da en iyi durum (best case), ortalama durum (average case) ve en kötü durum (worst case) zaman karmaşıklığı her zaman O(n log n) olarak kalır. Yani Quick Sort gibi en kötü durumda O(n^2) seviyesine düşme riski yoktur. Tek dezavantajı merge sırasında leftArr ve rightArr adında geçici diziler açtığımız için O(n) ekstra bellek kullanmasıdır, ancak sağladığı hızlı ve garantili çalışma süresi yüzünden bu sistem için en uygun tercih oldu.
+
+
+Task 4 Konsol Çıktısı:
+
+==================================================
+TASK 4: INTEGRATED AIRPORT MANAGEMENT SYSTEM TEST
+==================================================
+
+--- Adding 10 passengers ---
+10 passengers added to the system.
+
+--- Adding 5 boarding requests ---
+5 boarding requests added to the queue.
+
+--- Adding 2 boarding records ---
+2 boarding records pushed to the stack.
+
+--- Processing 4 boarding requests ---
+Processed boarding for Kerem Aydin (ID=201, Class=Economy, Flight=TK1923)
+Processed boarding for Selin Yildiz (ID=202, Class=Business, Flight=TK1923)
+Processed boarding for Burak Celik (ID=203, Class=First, Flight=TK2045)
+Processed boarding for Deniz Sahin (ID=204, Class=Economy, Flight=TK1923)
+
+=== FINAL SYSTEM STATE ===
+--- Registered Passengers (Total: 10) ---
+1. Passenger[ID=201, Name=Kerem Aydin, Flight=TK1923, Class=Economy, Group=4]
+2. Passenger[ID=202, Name=Selin Yildiz, Flight=TK1923, Class=Business, Group=2]
+3. Passenger[ID=203, Name=Burak Celik, Flight=TK2045, Class=First, Group=1]
+4. Passenger[ID=204, Name=Deniz Sahin, Flight=TK1923, Class=Economy, Group=3]
+5. Passenger[ID=205, Name=Ece Koc, Flight=TK2045, Class=First, Group=1]
+6. Passenger[ID=206, Name=Mert Aksoy, Flight=TK3010, Class=Business, Group=2]
+7. Passenger[ID=207, Name=Irem Polat, Flight=TK1923, Class=Economy, Group=4]
+8. Passenger[ID=208, Name=Emre Kurt, Flight=TK2045, Class=Business, Group=2]
+9. Passenger[ID=209, Name=Sude Erdogan, Flight=TK3010, Class=Economy, Group=3]
+10. Passenger[ID=210, Name=Kaan Aslan, Flight=TK1923, Class=First, Group=1]
+
+--- Waiting Boarding Queue (Total: 1) ---
+1. BoardingRequest[PassengerID=205, Flight=TK2045, Time=1766571060]
+
+--- Completed / Dropped Boarding Stack (Total: 6) ---
+1. BoardingRecord[PassengerID=204, Flight=TK1923, Time=1766571045] (TOP)
+2. BoardingRecord[PassengerID=203, Flight=TK2045, Time=1766571030]
+3. BoardingRecord[PassengerID=202, Flight=TK1923, Time=1766571015]
+4. BoardingRecord[PassengerID=201, Flight=TK1923, Time=1766571000]
+5. BoardingRecord[PassengerID=210, Flight=TK1923, Time=1766570950]
+6. BoardingRecord[PassengerID=209, Flight=TK3010, Time=1766570900]
+
+--- Passengers Sorted by Ticket Class (Merge Sort) ---
+1. Passenger[ID=203, Name=Burak Celik, Flight=TK2045, Class=First, Group=1]
+2. Passenger[ID=205, Name=Ece Koc, Flight=TK2045, Class=First, Group=1]
+3. Passenger[ID=210, Name=Kaan Aslan, Flight=TK1923, Class=First, Group=1]
+4. Passenger[ID=202, Name=Selin Yildiz, Flight=TK1923, Class=Business, Group=2]
+5. Passenger[ID=206, Name=Mert Aksoy, Flight=TK3010, Class=Business, Group=2]
+6. Passenger[ID=208, Name=Emre Kurt, Flight=TK2045, Class=Business, Group=2]
+7. Passenger[ID=204, Name=Deniz Sahin, Flight=TK1923, Class=Economy, Group=3]
+8. Passenger[ID=209, Name=Sude Erdogan, Flight=TK3010, Class=Economy, Group=3]
+9. Passenger[ID=201, Name=Kerem Aydin, Flight=TK1923, Class=Economy, Group=4]
+10. Passenger[ID=207, Name=Irem Polat, Flight=TK1923, Class=Economy, Group=4]
