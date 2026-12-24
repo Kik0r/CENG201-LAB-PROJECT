@@ -1,0 +1,41 @@
+Task 1: Passenger List (Singly Linked List)
+
+1. addPassenger, removePassenger ve findPassenger metotlarının Big-O zaman karmaşıklığı
+
+PassengerList sınıfını tek yönlü bağlı liste şeklinde yazdım, ekleme yaparken her seferinde listeyi baştan sona dolaşmamak için head yanında bir de tail tuttum.
+
+addPassenger(Passenger p) metodu O(1) sürede çalışıyor. Listenin sonunu tail ile takip ettiğim için yeni yolcu geldiğinde sona kadar gitmeme gerek kalmıyor, doğrudan tail.next kısmına ekleyip tail işaretçisini güncelliyorum. Liste ne kadar büyürse büyüsün ekleme süresi değişmiyor. Eğer tail kullanmasaydım sona ulaşmak O(n) sürerdi.
+
+findPassenger(int id) metodu O(n) oluyor. Aranan ID'yi bulmak için head düğümünden başlayıp tek tek kontrol etmek zorundayım. Yolcu ilk sıradaysa hemen O(1) sürede bulunur ama sondaysa ya da listede yoksa bütün düğümleri gezmek gerektiği için en kötü durumda O(n) sürer.
+
+removePassenger(int id) metodu da en kötü durumda O(n). Silinecek yolcu ilk düğümse sadece head işaretçisini bir sonraki düğüme kaydırmak yetiyor ve O(1) oluyor. Ama aradaki veya sondaki birini sileceksem önce bir önceki düğüme kadar ilerlemem lazım, bu aramadan dolayı karmaşıklık O(n) çıkıyor.
+
+2. Sık yolcu ekleme ve silme işlemlerinde Linked List neden kullanışlıdır?
+
+Havalimanı sisteminde uçuşa yeni yolcu eklenmesi, bilet iptali ya da uçuş değişikliği sık oluyor. Bunun yerine normal bir dizi kullansaydım, kapasite dolduğunda daha büyük yeni bir dizi açıp bütün yolcuları oraya aktarmam gerekecekti. Ayrıca ortadan bir yolcu silindiğinde arkadaki tüm yolcuları bir sola kaydırmak boşuna işlem yükü çıkarırdı. Linked List kullandığımda bellek sadece yeni yolcu eklendikçe ayrılıyor, ekleme veya silme yaparken de eleman kaydırmadan sadece next bağlantısını değiştirmek yetiyor. Sürekli değişen bir yolcu listesinde bu yüzden çok daha rahat kullanılıyor.
+
+
+Task 1 Konsol Çıktısı:
+
+==========================================
+TASK 1: PASSENGER LIST (LINKED LIST TEST)
+==========================================
+
+--- Adding 5 passengers ---
+1. Passenger[ID=101, Name=Ahmet Yilmaz, Flight=TK1923, Class=Business, Group=2]
+2. Passenger[ID=102, Name=Elif Kaya, Flight=TK1923, Class=First, Group=1]
+3. Passenger[ID=103, Name=Mehmet Demir, Flight=TK2045, Class=Economy, Group=3]
+4. Passenger[ID=104, Name=Zeynep Arslan, Flight=TK1923, Class=Economy, Group=4]
+5. Passenger[ID=105, Name=Can Ozturk, Flight=TK2045, Class=Business, Group=2]
+
+--- Removing passenger with ID 103 ---
+Passenger 103 was removed successfully.
+
+--- Searching for passenger with ID 104 ---
+Found: Passenger[ID=104, Name=Zeynep Arslan, Flight=TK1923, Class=Economy, Group=4]
+
+--- Final Passenger List (Total: 4) ---
+1. Passenger[ID=101, Name=Ahmet Yilmaz, Flight=TK1923, Class=Business, Group=2]
+2. Passenger[ID=102, Name=Elif Kaya, Flight=TK1923, Class=First, Group=1]
+3. Passenger[ID=104, Name=Zeynep Arslan, Flight=TK1923, Class=Economy, Group=4]
+4. Passenger[ID=105, Name=Can Ozturk, Flight=TK2045, Class=Business, Group=2]
