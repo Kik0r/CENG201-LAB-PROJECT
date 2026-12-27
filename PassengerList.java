@@ -112,4 +112,17 @@ public class PassengerList {
     public boolean isEmpty() {
         return size == 0;
     }
+
+    // Copies linked list elements into a plain array so sorting can work on them
+    public Passenger[] toArray() {
+        Passenger[] result = new Passenger[size];
+        Node current = head;
+        int i = 0;
+        while (current != null) {
+            result[i] = current.data;
+            current = current.next;
+            i++;
+        }
+        return result;
+    }
 }
