@@ -76,4 +76,17 @@ public class BoardingStack {
     public boolean isEmpty() {
         return count == 0;
     }
+
+    // Returns stack records from top to bottom as an array (used by the GUI)
+    public BoardingRecord[] toArray() {
+        BoardingRecord[] result = new BoardingRecord[count];
+        Node current = top;
+        int i = 0;
+        while (current != null) {
+            result[i] = current.data;
+            current = current.next;
+            i++;
+        }
+        return result;
+    }
 }

@@ -81,4 +81,17 @@ public class BoardingQueue {
             index++;
         }
     }
+
+    // Returns waiting requests as an array (used by the GUI to display the queue)
+    public BoardingRequest[] toArray() {
+        BoardingRequest[] result = new BoardingRequest[count];
+        Node current = front;
+        int i = 0;
+        while (current != null) {
+            result[i] = current.data;
+            current = current.next;
+            i++;
+        }
+        return result;
+    }
 }
